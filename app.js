@@ -45,9 +45,13 @@ function bindTopFields(state){
     intencion: ["text","intencion"],
     cicloDia: ["text","cicloDia"],
     proxima: ["text","proxima"],
+    sintomasTratamiento: ["text","sintomasTratamiento"],
+    observaciones: ["text","observaciones"],
     reporte: ["text","reporte"],
-	    pronostico: ["text","pronostico"],
+    diagnosticoEvolucion: ["text","diagnosticoEvolucion"],
     realizo: ["text","realizo"],
+    cedulaMedico: ["text","cedulaMedico"],
+    firmaMedico: ["text","firmaMedico"],
   };
 
   Object.entries(map).forEach(([id, path])=>{
@@ -96,6 +100,7 @@ function downloadWord(){
     th{background:#f5f5f5;}
     .muted{color:#666; font-size:11px;}
     .pre{white-space:pre-wrap;}
+    .signature{min-height:28px;border-bottom:1px solid #777;}
   </style></head>
   <body>
     <h1>Nota de evolución</h1>
@@ -177,16 +182,28 @@ function downloadWord(){
       </div>
     </div>
 
-	    <div class="box">
-	      <div class="lbl">Reporte / Notas</div>
-	      <div class="pre">${escapeHtml(v("reporte"))}</div>
-	      <div style="height:10px"></div>
-	      <div class="lbl">Pronóstico</div>
-	      <div>${escapeHtml(v("pronostico"))}</div>
-	      <div style="height:10px"></div>
-	      <div class="lbl">Quién realizó</div>
-	      <div>${escapeHtml(v("realizo"))}</div>
-	    </div>
+    <div class="box">
+      <div class="row">
+        <div class="col"><div class="lbl">Síntomas</div><div class="pre">${escapeHtml(v("sintomasTratamiento"))}</div></div>
+        <div class="col"><div class="lbl">Observaciones</div><div class="pre">${escapeHtml(v("observaciones"))}</div></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="lbl">Reporte / Notas</div>
+      <div class="pre">${escapeHtml(v("reporte"))}</div>
+      <div style="height:10px"></div>
+      <div class="lbl">Diagnóstico</div>
+      <div class="pre">${escapeHtml(v("diagnosticoEvolucion"))}</div>
+    </div>
+
+    <div class="box">
+      <div class="lbl">Nombre, cédula y firma del médico tratante</div>
+      <table>
+        <tr><th>Nombre</th><th>Cédula profesional</th><th>Firma</th></tr>
+        <tr><td>${escapeHtml(v("realizo"))}</td><td>${escapeHtml(v("cedulaMedico"))}</td><td><div class="signature">${escapeHtml(v("firmaMedico"))}</div></td></tr>
+      </table>
+    </div>
   </body></html>`;
 
   const blob = new Blob([html], { type: "application/msword" });
@@ -284,7 +301,7 @@ function bindPrint(){
       const empty = captured.trim() === "";
       const date = control.type === "date" && /^(\d{4,})-(\d{2})-(\d{2})$/.exec(captured);
       let text = captured;
-      if(empty) text = control.dataset.scope ? "—" : "Sin capturar";
+      if(empty) text = control.id === "firmaMedico" ? "" : control.dataset.scope ? "-" : "Sin capturar";
       else if(date) text = `${date[3]}/${date[2]}/${date[1]}`;
       else if(control.matches(".ecogSelect")) text = control.selectedOptions[0]?.label ?? captured;
       value.textContent = text;
