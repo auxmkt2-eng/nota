@@ -124,7 +124,7 @@ function downloadWord(){
     </div>
 
     <div class="box">
-      <h2>Nota de evolución ingreso</h2>
+      <h2>Nota de ingreso</h2>
       <table>
         <thead><tr>
           <th>Fecha</th><th>Hora</th><th>Peso</th><th>Talla</th><th>TA</th><th>FC</th><th>FR</th><th>SatO2</th><th>Temp</th><th>ECOG</th>
@@ -143,7 +143,7 @@ function downloadWord(){
         </tr></tbody>
       </table>
       <div style="height:10px"></div>
-      <div class="lbl">Egreso (signos vitales)</div>
+      <h2>Nota de egreso</h2>
       <table>
         <thead><tr>
           <th>Fecha</th><th>Hora</th><th>Peso</th><th>Talla</th><th>TA</th><th>FC</th><th>FR</th><th>SatO2</th><th>Temp</th><th>ECOG</th>
@@ -327,8 +327,8 @@ function bindPrint(){
     const vitals = $(".ioGrid", page);
     const titles = {
       general: "Nota de evolución",
-      ingreso: "Nota de evolución ingreso",
-      egreso: "Nota de evolución egreso"
+      ingreso: "Nota de ingreso",
+      egreso: "Nota de egreso"
     };
     $(".card__title", heading).textContent = titles[section];
     page.classList.add(`printPage--${section}`);
@@ -348,6 +348,7 @@ function bindPrint(){
       // Third sheet: discharge vital signs and all clinical note fields.
       while(vitals.previousElementSibling !== heading) vitals.previousElementSibling.remove();
       $("#ingresoBlock", vitals).remove();
+      $(".panel__head", $("#egresoBlock", vitals)).remove();
       vitals.setAttribute("aria-label", "Egreso");
     }
     $all("[id]", page).forEach(element=>element.removeAttribute("id"));
