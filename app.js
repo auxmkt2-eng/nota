@@ -90,6 +90,7 @@ function downloadWord(){
   <style>
     body{font-family:Arial,Helvetica,sans-serif; color:#111;}
     h1{margin:0 0 4px; font-size:18px;}
+    h2{margin:0 0 8px; font-size:15px;}
     .meta{margin:0 0 12px; font-size:12px; color:#444;}
     .box{border:1px solid #ddd; padding:10px; margin:10px 0; border-radius:8px;}
     .lbl{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#666; margin-bottom:4px;}
@@ -123,7 +124,7 @@ function downloadWord(){
     </div>
 
     <div class="box">
-      <div class="lbl">Ingreso (signos vitales)</div>
+      <h2>Nota de evolución ingreso</h2>
       <table>
         <thead><tr>
           <th>Fecha</th><th>Hora</th><th>Peso</th><th>Talla</th><th>TA</th><th>FC</th><th>FR</th><th>SatO2</th><th>Temp</th><th>ECOG</th>
@@ -324,12 +325,13 @@ function bindPrint(){
     const page = originalPage.cloneNode(true);
     const heading = $(".card__head", page);
     const vitals = $(".ioGrid", page);
-    $(".card__title", heading).textContent = isEgreso ? "Nota de evolución egreso" : "Nota de evolución ingreso";
+    $(".card__title", heading).textContent = isEgreso ? "Nota de evolución egreso" : "Nota de evolución";
     vitals.setAttribute("aria-label", isEgreso ? "Egreso" : "Ingreso");
     $(isEgreso ? "#ingresoBlock" : "#egresoBlock", vitals).remove();
     if(isEgreso){
       while(vitals.previousElementSibling !== heading) vitals.previousElementSibling.remove();
     } else {
+      page.classList.add("printPage--ingreso");
       while(vitals.nextElementSibling) vitals.nextElementSibling.remove();
     }
     $all("[id]", page).forEach(element=>element.removeAttribute("id"));

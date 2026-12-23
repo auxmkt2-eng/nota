@@ -96,6 +96,13 @@ html,body{
 }
 .panel__head{padding:0 0 1mm; break-after:avoid}
 .panel__head h2{font-size:11pt}
+.printPage--ingreso .ioGrid{
+  border-top:1px solid #aaa;
+  margin-top:5mm;
+  padding-top:4mm;
+}
+.printPage--ingreso .panel__head{padding-bottom:2mm}
+.printPage--ingreso .panel__head h2{font-size:14pt}
 .tablewrap,.vitals{overflow:visible}
 .vitals{
   width:100%;
