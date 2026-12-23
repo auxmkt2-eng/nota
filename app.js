@@ -321,18 +321,34 @@ function bindPrint(){
   const originalPage = $(".printPage");
   let printOutput;
 
-  function createPrintPage(isEgreso){
+  function createPrintPage(section){
     const page = originalPage.cloneNode(true);
     const heading = $(".card__head", page);
     const vitals = $(".ioGrid", page);
-    $(".card__title", heading).textContent = isEgreso ? "Nota de evolución egreso" : "Nota de evolución";
-    vitals.setAttribute("aria-label", isEgreso ? "Egreso" : "Ingreso");
-    $(isEgreso ? "#ingresoBlock" : "#egresoBlock", vitals).remove();
-    if(isEgreso){
-      while(vitals.previousElementSibling !== heading) vitals.previousElementSibling.remove();
-    } else {
-      page.classList.add("printPage--ingreso");
+    const titles = {
+      general: "Nota de evolución",
+      ingreso: "Nota de evolución ingreso",
+      egreso: "Nota de evolución egreso"
+    };
+    $(".card__title", heading).textContent = titles[section];
+    page.classList.add(`printPage--${section}`);
+
+    if(section === "general"){
+      // First sheet: patient data and initial diagnosis only.
       while(vitals.nextElementSibling) vitals.nextElementSibling.remove();
+      vitals.remove();
+    } else if(section === "ingreso"){
+      // Second sheet: admission vital signs only, with its own document title.
+      while(vitals.previousElementSibling !== heading) vitals.previousElementSibling.remove();
+      while(vitals.nextElementSibling) vitals.nextElementSibling.remove();
+      $("#egresoBlock", vitals).remove();
+      $(".panel__head", $("#ingresoBlock", vitals)).remove();
+      vitals.setAttribute("aria-label", "Ingreso");
+    } else {
+      // Third sheet: discharge vital signs and all clinical note fields.
+      while(vitals.previousElementSibling !== heading) vitals.previousElementSibling.remove();
+      $("#ingresoBlock", vitals).remove();
+      vitals.setAttribute("aria-label", "Egreso");
     }
     $all("[id]", page).forEach(element=>element.removeAttribute("id"));
     return page;
@@ -358,7 +374,7 @@ function bindPrint(){
   window.addEventListener("beforeprint", ()=>{
     printOutput?.remove();
     updatePrintValues();
-    const pages = [createPrintPage(false), createPrintPage(true)];
+    const pages = ["general", "ingreso", "egreso"].map(createPrintPage);
     printOutput = document.createElement("div");
     printOutput.className = "printOutput";
     printOutput.append(...pages);
